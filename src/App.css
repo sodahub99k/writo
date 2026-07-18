@@ -1,116 +1,138 @@
-.logo.vite:hover {
-  filter: drop-shadow(0 0 2em #747bff);
-}
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap");
 
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafb);
-}
 :root {
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
-
-  color: #0f0f0f;
-  background-color: #f6f6f6;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+  font-family: "Space Grotesk", "Noto Sans JP", "Segoe UI", sans-serif;
+  color: #1a2433;
+  background: #f7f8fb;
 }
 
-.container {
+* {
+  box-sizing: border-box;
+}
+
+body {
   margin: 0;
-  padding-top: 10vh;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #e5edff 0, transparent 35%),
+    radial-gradient(circle at 80% 0%, #ffe8d6 0, transparent 30%),
+    linear-gradient(145deg, #f9fbff, #f5f7fb 50%, #f1f3f8);
+  color: #1a2433;
+  overflow: hidden;
+}
+
+#root,
+.app-shell,
+.editor,
+.home {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+
+.primary {
+  background: linear-gradient(120deg, #4f8bff, #7bd6ff);
+  color: #0c1a33;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px rgba(79, 139, 255, 0.28);
+}
+
+.primary:hover {
+  box-shadow: 0 12px 30px rgba(123, 214, 255, 0.32);
+}
+
+.ghost {
+  background: rgba(0, 32, 96, 0.04);
+  color: #1a2433;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 32, 96, 0.1);
+}
+
+.ghost:hover {
+  background: rgba(0, 32, 96, 0.08);
+}
+
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2c6bed;
+}
+
+.brand--small {
+  font-size: 0.9rem;
+}
+
+.home {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.home__card {
+  background: #ffffff;
+  border: 1px solid #e7ecf5;
+  border-radius: 20px;
+  padding: 32px 40px;
+  width: min(520px, 90vw);
+  box-shadow: 0 18px 40px rgba(26, 36, 51, 0.08);
+}
+
+.home__lead {
+  margin: 12px 0 24px;
+  color: #475569;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+
+.editor {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  text-align: center;
+  background: #f5f7fb;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: 0.75s;
+.editor__body {
+  flex: 1;
+  min-height: calc(100vh - 80px);
 }
 
-.logo.tauri:hover {
-  filter: drop-shadow(0 0 2em #24c8db);
+.editor__content {
+  padding: 16px 18px 24px;
+  overflow: auto;
 }
 
-.row {
-  display: flex;
-  justify-content: center;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-
-a:hover {
-  color: #535bf2;
-}
-
-h1 {
-  text-align: center;
-}
-
-input,
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  color: #0f0f0f;
-  background-color: #ffffff;
-  transition: border-color 0.25s;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
-}
-
-button {
-  cursor: pointer;
-}
-
-button:hover {
-  border-color: #396cd8;
-}
-button:active {
-  border-color: #396cd8;
-  background-color: #e8e8e8;
-}
-
-input,
-button {
-  outline: none;
-}
-
-#greet-input {
-  margin-right: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #f6f6f6;
-    background-color: #2f2f2f;
+@media (max-width: 768px) {
+  .editor__toolbar {
+    flex-direction: column;
+    height: auto;
+    align-items: flex-start;
+    padding: 12px 16px;
   }
 
-  a:hover {
-    color: #24c8db;
+  .toolbar__right {
+    width: 100%;
+    flex-wrap: wrap;
   }
 
-  input,
-  button {
-    color: #ffffff;
-    background-color: #0f0f0f98;
-  }
-  button:active {
-    background-color: #0f0f0f69;
+  .title-input {
+    max-width: 100%;
   }
 }
